@@ -1,0 +1,14 @@
+<footer class="site-footer{% unless include.wide %} site-footer--narrow{% endunless %}">
+  <div class="site-footer-inner">
+    <span>&copy; {{ 'now' | date: '%Y' }} Pedro Sousa</span>
+    <nav class="footer-links" aria-label="Footer navigation">
+      <a href="{{ '/' | relative_url }}">Profile</a>
+      <a href="{{ '/projects.html' | relative_url }}">Projects</a>
+      <a href="{{ '/blog.html' | relative_url }}">Blog</a>
+      <a href="https://github.com/PRCSousa" target="_blank" rel="noreferrer">GitHub</a>
+      <a href="https://scholar.google.com/citations?user=t_PY9FUAAAAJ&hl=en" target="_blank" rel="noreferrer">Scholar</a>
+      <a href="https://www.linkedin.com/in/pedrosousa084/" target="_blank" rel="noreferrer">LinkedIn</a>
+      <a href="mailto:pedrosousa084@hotmail.com">Email</a>
+    </nav>
+  </div>
+</footer>

@@ -1,0 +1,13 @@
+<header class="site-header" data-site-header>
+  <div class="site-header-inner{% unless include.wide %} site-header-inner--narrow{% endunless %}">
+    <a class="wordmark" href="{{ '/' | relative_url }}">prcsousa</a>
+    <div class="site-header-right">
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="{{ '/' | relative_url }}" class="site-nav-link{% if page.url == '/' or page.url == '/index.html' %} is-active{% endif %}">Profile</a>
+        <a href="{{ '/projects.html' | relative_url }}" class="site-nav-link{% if page.url == '/projects.html' or page.collection == 'projects' %} is-active{% endif %}">Projects</a>
+        <a href="{{ '/blog.html' | relative_url }}" class="site-nav-link{% if page.url == '/blog.html' or page.layout == 'post' %} is-active{% endif %}">Blog</a>
+      </nav>
+      <button type="button" class="theme-dot" data-theme-toggle aria-label="Switch to dark theme" aria-pressed="false"></button>
+    </div>
+  </div>
+</header>

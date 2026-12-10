@@ -1,0 +1,112 @@
+// Integrated Opening Band — Seamless with Fixed Scroll-Reactive Ribbon & Immediate CV Below
+
+.intro-band {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 1.75rem 3.25rem;
+  align-items: center;
+  padding: clamp(1.5rem, 4vh, 3rem) 0 clamp(2rem, 4.2vh, 3rem);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.intro-primary {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.intro-eyebrow {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.65rem;
+  font-size: 0.8125rem;
+  font-weight: 450;
+  color: var(--muted);
+  letter-spacing: -0.005em;
+}
+
+.intro-headline {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2.25rem, 4.8vw, 3.65rem);
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+}
+
+.intro-bio {
+  margin: 0.15rem 0 0;
+  max-width: 56ch;
+  font-size: clamp(0.9375rem, 1.1vw, 1.02rem);
+  font-weight: 400;
+  line-height: 1.62;
+  color: var(--ink-secondary);
+}
+
+.intro-aside {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.95rem;
+}
+
+.intro-avatar {
+  width: 124px;
+  height: 124px;
+  border-radius: 8px;
+  object-fit: cover;
+  border: 1px solid var(--hairline);
+  background: var(--bg-subtle);
+}
+
+.intro-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.45rem 1.05rem;
+  font-size: 0.8125rem;
+
+  a {
+    color: var(--ink);
+    font-weight: 450;
+    border-bottom: 1px solid var(--hairline-strong);
+    padding-bottom: 1px;
+    transition: border-color 0.2s ease, opacity 0.2s ease;
+
+    &:hover {
+      border-bottom-color: var(--ink);
+    }
+  }
+}
+
+@media (max-width: 820px) {
+  .intro-band {
+    grid-template-columns: 1fr;
+    gap: 1.65rem;
+    align-items: start;
+  }
+
+  .intro-aside {
+    width: 100%;
+    align-items: center;
+    gap: 0.85rem;
+  }
+
+  .intro-avatar {
+    width: 104px;
+    height: 104px;
+  }
+
+  .intro-links {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 560px) {
+  .intro-eyebrow-sep {
+    display: none;
+  }
+}

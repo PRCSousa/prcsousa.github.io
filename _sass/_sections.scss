@@ -1,0 +1,443 @@
+// CV Grid, Sections, Projects Index, Blog Index & Research Highlights
+
+.meta-sep {
+  color: var(--hairline-strong);
+  user-select: none;
+}
+
+.status-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  color: var(--ink-secondary);
+}
+
+.status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--accent-orange);
+  flex-shrink: 0;
+}
+
+// Homepage Asymmetric Two-Column CV Grid (Visible Immediately Above the Fold)
+
+.cv-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.48fr) minmax(260px, 0.85fr);
+  gap: clamp(2.5rem, 5vh, 4rem) clamp(2.5rem, 5vw, 4.75rem);
+  padding-top: clamp(2rem, 4vh, 3rem);
+  align-items: start;
+}
+
+.cv-primary,
+.cv-secondary {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(2.75rem, 5.5vh, 4rem);
+}
+
+// Section Headings (Clean Modern Sans — Zero Serif)
+
+.section-block {
+  scroll-margin-top: 5.5rem;
+}
+
+.section-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.1rem;
+}
+
+.section-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.8rem;
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.section-aside {
+  font-size: 0.78rem;
+  color: var(--muted);
+
+  a {
+    color: var(--muted);
+    border-bottom: 1px solid var(--hairline-strong);
+    padding-bottom: 1px;
+    transition: color 0.2s ease, border-color 0.2s ease;
+
+    &:hover {
+      color: var(--ink);
+      border-bottom-color: var(--ink);
+    }
+  }
+}
+
+// Inner Page Intro (Projects, Blog, Research)
+
+.page-intro {
+  margin-bottom: clamp(2.25rem, 4.5vh, 3.25rem);
+}
+
+.page-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2rem, 4.4vw, 3rem);
+  line-height: 1.06;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+}
+
+.page-subtitle {
+  margin: 0.75rem 0 0;
+  max-width: 56ch;
+  font-size: 0.9375rem;
+  color: var(--muted);
+}
+
+// Hairline Entry List (Experience, Publications, Education)
+
+.entry-list {
+  border-top: 1px solid var(--hairline);
+}
+
+.entry-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.5rem 1.75rem;
+  padding: 1.15rem 0;
+  border-bottom: 1px solid var(--hairline);
+  align-items: start;
+}
+
+.entry-row--compact {
+  grid-template-columns: 1fr;
+  padding: 1rem 0;
+}
+
+.entry-main {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.entry-title-line {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.entry-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 0.985rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  line-height: 1.35;
+}
+
+.entry-subtitle {
+  font-size: 0.855rem;
+  color: var(--muted);
+}
+
+.entry-desc {
+  margin: 0.4rem 0 0;
+  font-size: 0.875rem;
+  line-height: 1.62;
+  color: var(--ink-secondary);
+  max-width: 56ch;
+}
+
+.entry-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+  gap: 0.35rem;
+  padding-top: 0.1rem;
+  max-width: 215px;
+}
+
+.entry-date {
+  font-size: 0.78rem;
+  font-weight: 450;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.topic-list {
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+// Stack Groups (Sidebar Column)
+
+.stack-group {
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--hairline);
+
+  &:first-child {
+    border-top: 1px solid var(--hairline);
+  }
+}
+
+.stack-label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+
+.stack-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  row-gap: 0.35rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--ink-secondary);
+
+  li {
+    display: inline-flex;
+    align-items: baseline;
+    white-space: nowrap;
+
+    &:not(:last-child)::after {
+      content: "/";
+      margin: 0 0.55rem;
+      color: var(--hairline-strong);
+      user-select: none;
+    }
+  }
+}
+
+// Projects Index List
+
+.project-list {
+  border-top: 1px solid var(--hairline);
+}
+
+.project-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(220px, 0.85fr);
+  gap: 1.5rem 2.5rem;
+  padding: 2rem 0;
+  border-bottom: 1px solid var(--hairline);
+  align-items: start;
+}
+
+.project-item-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.project-item-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.2rem, 2vw, 1.48rem);
+  line-height: 1.24;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+
+  a {
+    transition: opacity 0.2s ease;
+
+    &:hover {
+      opacity: 0.65;
+    }
+  }
+}
+
+.project-item-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.6rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.project-item-desc {
+  margin: 0.25rem 0 0;
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: var(--ink-secondary);
+  max-width: 52ch;
+}
+
+.project-item-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.65rem;
+  width: fit-content;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--ink);
+  border-bottom: 1px solid var(--hairline-strong);
+  padding-bottom: 2px;
+  transition: border-color 0.2s ease, gap 0.2s var(--ease-out);
+
+  &:hover {
+    border-bottom-color: var(--ink);
+    gap: 0.6rem;
+  }
+}
+
+.project-item-media {
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--hairline);
+  border-radius: 4px;
+  background: var(--bg-subtle);
+
+  img {
+    width: 100%;
+    height: auto;
+    transition: transform 0.45s var(--ease-out);
+  }
+
+  &:hover img {
+    transform: scale(1.015);
+  }
+}
+
+// Blog Expandable Feed
+
+.blog-list {
+  border-top: 1px solid var(--hairline);
+}
+
+.blog-entry {
+  padding: 1.75rem 0;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.blog-entry-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.75rem 1.5rem;
+  align-items: start;
+}
+
+.blog-entry-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.25rem, 2.2vw, 1.55rem);
+  line-height: 1.24;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+
+  a {
+    transition: opacity 0.2s ease;
+
+    &:hover {
+      opacity: 0.65;
+    }
+  }
+}
+
+.blog-entry-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.65rem;
+  margin-top: 0.45rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.text-toggle-btn {
+  appearance: none;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--hairline-strong);
+  padding: 0.15rem 0;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--muted);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.2s ease, border-color 0.2s ease;
+
+  &:hover {
+    color: var(--ink);
+    border-bottom-color: var(--ink);
+  }
+}
+
+.blog-entry-body {
+  margin-top: 1.75rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--hairline);
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.blog-entry-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 2rem;
+  padding-top: 1.15rem;
+  border-top: 1px solid var(--hairline);
+}
+
+// Responsive Breakpoints
+
+@media (max-width: 900px) {
+  .cv-grid {
+    grid-template-columns: 1fr;
+    gap: 2.75rem;
+  }
+}
+
+@media (max-width: 720px) {
+  .entry-row {
+    grid-template-columns: 1fr;
+    gap: 0.45rem;
+  }
+
+  .entry-meta {
+    align-items: flex-start;
+    text-align: left;
+    flex-direction: row;
+    flex-wrap: wrap;
+    max-width: none;
+    gap: 0.25rem 0.9rem;
+  }
+
+  .project-item {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .blog-entry-header {
+    grid-template-columns: 1fr;
+  }
+}
