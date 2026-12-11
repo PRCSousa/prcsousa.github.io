@@ -4,6 +4,9 @@
   --bg: #ffffff;
   --bg-subtle: #fafafa;
   --bg-glass: rgba(255, 255, 255, 0.76);
+  --surface-elevated: rgba(255, 255, 255, 0.92);
+  --surface-hover: rgba(17, 17, 17, 0.045);
+  --shadow-elevated: 0 10px 28px rgba(17, 17, 17, 0.08), 0 1px 3px rgba(17, 17, 17, 0.04);
   --ink: #111111;
   --ink-secondary: #34343a;
   --muted: #686870;
@@ -32,6 +35,9 @@
   --bg: #0b0b0d;
   --bg-subtle: #121216;
   --bg-glass: rgba(11, 11, 13, 0.78);
+  --surface-elevated: rgba(18, 18, 22, 0.92);
+  --surface-hover: rgba(244, 244, 246, 0.07);
+  --shadow-elevated: 0 12px 32px rgba(0, 0, 0, 0.52), 0 1px 3px rgba(0, 0, 0, 0.3);
   --ink: #f4f4f6;
   --ink-secondary: #c7c7cf;
   --muted: #8c8c96;
@@ -49,6 +55,9 @@
     --bg: #0b0b0d;
     --bg-subtle: #121216;
     --bg-glass: rgba(11, 11, 13, 0.78);
+    --surface-elevated: rgba(18, 18, 22, 0.92);
+    --surface-hover: rgba(244, 244, 246, 0.07);
+    --shadow-elevated: 0 12px 32px rgba(0, 0, 0, 0.52), 0 1px 3px rgba(0, 0, 0, 0.3);
     --ink: #f4f4f6;
     --ink-secondary: #c7c7cf;
     --muted: #8c8c96;

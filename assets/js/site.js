@@ -129,10 +129,170 @@
     });
   }
 
+  function initNavDropdowns() {
+    var dropdownNodes = document.querySelectorAll("[data-nav-dropdown]");
+    if (!dropdownNodes.length) return;
+
+    var controllers = [];
+
+    function closeOthers(except) {
+      controllers.forEach(function (ctrl) {
+        if (ctrl !== except && ctrl.isOpen()) {
+          ctrl.close();
+        }
+      });
+    }
+
+    dropdownNodes.forEach(function (dropdown) {
+      var trigger = dropdown.querySelector("[data-nav-dropdown-trigger]");
+      var menu = dropdown.querySelector("[data-nav-dropdown-menu]");
+      if (!trigger || !menu) return;
+
+      var open = false;
+      var pinned = false;
+      var closeTimer = null;
+
+      function clearCloseTimer() {
+        if (closeTimer) {
+          window.clearTimeout(closeTimer);
+          closeTimer = null;
+        }
+      }
+
+      function getItems() {
+        return Array.prototype.slice.call(menu.querySelectorAll("a[href], button:not([disabled])"));
+      }
+
+      function setOpen(nextOpen, options) {
+        clearCloseTimer();
+        if (nextOpen) {
+          closeOthers(controller);
+          open = true;
+          pinned = Boolean(options && options.pin);
+          dropdown.classList.add("is-open");
+          trigger.setAttribute("aria-expanded", "true");
+          menu.setAttribute("aria-hidden", "false");
+        } else {
+          open = false;
+          pinned = false;
+          dropdown.classList.remove("is-open");
+          trigger.setAttribute("aria-expanded", "false");
+          menu.setAttribute("aria-hidden", "true");
+        }
+      }
+
+      function focusItem(index) {
+        var items = getItems();
+        if (!items.length) return;
+        // Force style flush so visibility: hidden -> visible applies before focus
+        void menu.offsetHeight;
+        var targetIndex = index < 0 ? items.length + index : index;
+        targetIndex = ((targetIndex % items.length) + items.length) % items.length;
+        items[targetIndex].focus();
+      }
+
+      var controller = {
+        isOpen: function () {
+          return open;
+        },
+        close: function () {
+          setOpen(false);
+        },
+        contains: function (node) {
+          return dropdown.contains(node);
+        }
+      };
+
+      controllers.push(controller);
+
+      trigger.addEventListener("click", function (event) {
+        event.stopPropagation();
+        if (open && pinned) {
+          setOpen(false);
+        } else {
+          setOpen(true, { pin: true });
+        }
+      });
+
+      dropdown.addEventListener("pointerenter", function (event) {
+        if (event.pointerType !== "mouse") return;
+        clearCloseTimer();
+        if (!open) {
+          setOpen(true, { pin: false });
+        }
+      });
+
+      dropdown.addEventListener("pointerleave", function (event) {
+        if (event.pointerType !== "mouse" || pinned) return;
+        clearCloseTimer();
+        closeTimer = window.setTimeout(function () {
+          if (!pinned) {
+            setOpen(false);
+          }
+        }, 140);
+      });
+
+      trigger.addEventListener("keydown", function (event) {
+        if (event.key === "ArrowDown") {
+          event.preventDefault();
+          setOpen(true, { pin: true });
+          focusItem(0);
+        } else if (event.key === "ArrowUp") {
+          event.preventDefault();
+          setOpen(true, { pin: true });
+          focusItem(-1);
+        }
+      });
+
+      menu.addEventListener("keydown", function (event) {
+        var items = getItems();
+        if (!items.length) return;
+        var currentIndex = items.indexOf(document.activeElement);
+
+        if (event.key === "ArrowDown") {
+          event.preventDefault();
+          focusItem(currentIndex + 1);
+        } else if (event.key === "ArrowUp") {
+          event.preventDefault();
+          focusItem(currentIndex - 1);
+        } else if (event.key === "Home") {
+          event.preventDefault();
+          focusItem(0);
+        } else if (event.key === "End") {
+          event.preventDefault();
+          focusItem(-1);
+        }
+      });
+
+      dropdown.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && open) {
+          event.preventDefault();
+          setOpen(false);
+          trigger.focus();
+        }
+      });
+
+      dropdown.addEventListener("focusout", function (event) {
+        if (open && event.relatedTarget && !dropdown.contains(event.relatedTarget)) {
+          setOpen(false);
+        }
+      });
+    });
+
+    document.addEventListener("click", function (event) {
+      controllers.forEach(function (ctrl) {
+        if (ctrl.isOpen() && !ctrl.contains(event.target)) {
+          ctrl.close();
+        }
+      });
+    });
+  }
+
   function init() {
     initThemeToggle();
     initHeaderScroll();
     initBlogToggles();
+    initNavDropdowns();
   }
 
   if (document.readyState === "loading") {
