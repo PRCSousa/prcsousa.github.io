@@ -282,15 +282,66 @@ img {
   user-select: none;
 }
 
+// Public Release Countdown (Archival Ink hairline readout)
+.canto-countdown {
+  width: 100%;
+  max-width: 392px;
+  margin-top: 1.55rem;
+}
+
+.canto-countdown-head {
+  display: inline-flex;
+  align-items: baseline;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-bottom: 0.55rem;
+}
+
+.canto-countdown-date {
+  color: var(--accent-warm);
+}
+
+.canto-countdown-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid var(--border-hairline);
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.canto-countdown-cell {
+  padding: 0.72rem 0.65rem 0.72rem 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+
+  &:not(:first-child) {
+    padding-left: 0.85rem;
+    border-left: 1px solid var(--border-hairline);
+  }
+}
+
+.canto-countdown-num {
+  font-size: 1.45rem;
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.canto-countdown-unit {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
 .canto-cta-row {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 0.85rem 1rem;
-  margin-top: 1.85rem;
+  margin-top: 1.65rem;
 }
 
-// Primary Monochrome Bone Google Play Button
+// Primary Monochrome Bone Google Play Button (+ Blacked-Out Pre-Release State)
 .play-btn {
   display: inline-flex;
   align-items: center;
@@ -300,7 +351,7 @@ img {
   background: var(--accent);
   color: var(--text-inverse);
   border: 1px solid var(--accent);
-  transition: transform 0.2s var(--ease-out), opacity 0.18s ease;
+  transition: transform 0.2s var(--ease-out), opacity 0.18s ease, background-color 0.2s ease, border-color 0.2s ease;
 
   &:hover {
     opacity: 0.9;
@@ -310,6 +361,28 @@ img {
   &:active {
     transform: translateY(0);
     opacity: 0.82;
+  }
+
+  &.is-locked {
+    background: #0F0F11;
+    color: var(--text-muted);
+    border-color: var(--border-hairline);
+    cursor: not-allowed;
+    user-select: none;
+
+    .play-btn-icon {
+      opacity: 0.38;
+    }
+
+    .play-btn-kicker {
+      opacity: 0.7;
+    }
+
+    &:hover,
+    &:active {
+      opacity: 1;
+      transform: none;
+    }
   }
 }
 
@@ -1749,10 +1822,24 @@ img {
 }
 
 .canto-download-desc {
-  margin: 0.9rem 0 1.85rem;
+  margin: 0.9rem 0 1.45rem;
   font-size: 0.95rem;
   line-height: 1.62;
   color: var(--text-secondary);
+}
+
+.canto-download-timer {
+  margin: 0 0 1.45rem;
+  font-size: 0.875rem;
+  letter-spacing: 0.02em;
+  color: var(--accent-warm);
+}
+
+.is-locked-link {
+  color: var(--text-muted) !important;
+  opacity: 0.55;
+  cursor: not-allowed;
+  pointer-events: none;
 }
 
 .canto-download-note {

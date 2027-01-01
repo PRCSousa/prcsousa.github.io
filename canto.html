@@ -1,7 +1,7 @@
 ---
 layout: canto
 permalink: /canto/
-title: "Canto — Track movies, series, anime, and books"
+title: "Canto: Track movies, series, anime, and books"
 description: "Offline-first Android app for movies, series, anime, and books. Free, zero ads."
 ---
 
@@ -49,15 +49,42 @@ description: "Offline-first Android app for movies, series, anime, and books. Fr
               <span>Made in Portugal</span>
             </p>
 
+            <div class="canto-countdown" data-release-countdown aria-live="off">
+              <div class="canto-countdown-head">
+                <span>Public release</span>
+                <span class="canto-sep" aria-hidden="true">/</span>
+                <span class="canto-countdown-date">Jan 14</span>
+              </div>
+              <div class="canto-countdown-grid tabular">
+                <div class="canto-countdown-cell">
+                  <span class="canto-countdown-num" data-cd-days>--</span>
+                  <span class="canto-countdown-unit">days</span>
+                </div>
+                <div class="canto-countdown-cell">
+                  <span class="canto-countdown-num" data-cd-hours>--</span>
+                  <span class="canto-countdown-unit">hours</span>
+                </div>
+                <div class="canto-countdown-cell">
+                  <span class="canto-countdown-num" data-cd-mins>--</span>
+                  <span class="canto-countdown-unit">min</span>
+                </div>
+                <div class="canto-countdown-cell">
+                  <span class="canto-countdown-num" data-cd-secs>--</span>
+                  <span class="canto-countdown-unit">sec</span>
+                </div>
+              </div>
+            </div>
+
             <div class="canto-cta-row">
-              <a href="https://play.google.com/store/apps/details?id=app.canto.mobile" class="play-btn" target="_blank"
-                rel="noopener noreferrer" aria-label="Get Canto on Google Play">
+              <a class="play-btn is-locked" data-play-btn
+                data-play-href="https://play.google.com/store/apps/details?id=app.canto.mobile" aria-disabled="true"
+                tabindex="-1" aria-label="Canto on Google Play — Coming Jan 14">
                 <svg class="play-btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                   <path
                     d="M3.61 1.814L13.793 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .61-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.198l2.807 1.626a1 1 0 0 1 0 1.73l-2.808 1.626L15.206 12l2.493-2.491zM5.864 2.658L16.8 8.99l-2.302 2.302-8.634-8.634z" />
                 </svg>
                 <span class="play-btn-copy">
-                  <span class="play-btn-kicker">Get it on</span>
+                  <span class="play-btn-kicker" data-play-kicker>Coming Jan 14</span>
                   <span class="play-btn-label">Google Play</span>
                 </span>
               </a>
@@ -319,18 +346,20 @@ description: "Offline-first Android app for movies, series, anime, and books. Fr
         <div class="canto-download-inner">
           <img src="{{ '/assets/canto/icon.png' | relative_url }}" alt="Canto mark" class="canto-download-mark"
             width="52" height="52">
-          <h2 class="canto-download-title">Available on Android</h2>
+          <h2 class="canto-download-title" data-download-title>Launching Jan 14 on Android</h2>
           <p class="canto-download-desc">
             Start tracking locally in seconds, or sign in to back up and connect with friends.
           </p>
-          <a href="https://play.google.com/store/apps/details?id=app.canto.mobile" class="play-btn" target="_blank"
-            rel="noopener noreferrer" aria-label="Download Canto on Google Play">
+          <p class="canto-download-timer tabular" data-release-inline-countdown>--d --h --m --s</p>
+          <a class="play-btn is-locked" data-play-btn
+            data-play-href="https://play.google.com/store/apps/details?id=app.canto.mobile" aria-disabled="true"
+            tabindex="-1" aria-label="Canto on Google Play — Coming Jan 14">
             <svg class="play-btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path
                 d="M3.61 1.814L13.793 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .61-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.198l2.807 1.626a1 1 0 0 1 0 1.73l-2.808 1.626L15.206 12l2.493-2.491zM5.864 2.658L16.8 8.99l-2.302 2.302-8.634-8.634z" />
             </svg>
             <span class="play-btn-copy">
-              <span class="play-btn-kicker">Get it on</span>
+              <span class="play-btn-kicker" data-play-kicker>Coming Jan 14</span>
               <span class="play-btn-label">Google Play</span>
             </span>
           </a>
@@ -357,8 +386,9 @@ description: "Offline-first Android app for movies, series, anime, and books. Fr
           <a href="{{ '/' | relative_url }}">Profile</a>
           <a href="{{ '/projects.html' | relative_url }}">Projects</a>
           <a href="{{ '/blog.html' | relative_url }}">Blog</a>
-          <a href="https://play.google.com/store/apps/details?id=app.canto.mobile" target="_blank"
-            rel="noopener noreferrer">Google Play</a>
+          <a class="is-locked-link" data-play-link
+            data-play-href="https://play.google.com/store/apps/details?id=app.canto.mobile" aria-disabled="true"
+            tabindex="-1">Google Play</a>
           <a href="mailto:pedrosousa084@hotmail.com">Contact</a>
         </nav>
       </div>

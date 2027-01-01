@@ -1710,8 +1710,104 @@
     renderAll();
   }
 
+  // =========================================================================
+  // Public Release Countdown (Jan 14, 2027 00:00 UTC / WET)
+  // Automatically unlocks Google Play buttons once the target time is reached
+  // =========================================================================
+  function initReleaseCountdown() {
+    var RELEASE_AT = Date.UTC(2027, 0, 14, 0, 0, 0);
+    var box = document.querySelector("[data-release-countdown]");
+    var inlineTimer = document.querySelector("[data-release-inline-countdown]");
+    var daysEl = document.querySelector("[data-cd-days]");
+    var hoursEl = document.querySelector("[data-cd-hours]");
+    var minsEl = document.querySelector("[data-cd-mins]");
+    var secsEl = document.querySelector("[data-cd-secs]");
+    var playBtns = document.querySelectorAll("[data-play-btn]");
+    var playLinks = document.querySelectorAll("[data-play-link]");
+    var downloadTitle = document.querySelector("[data-download-title]");
+
+    if (!box && !inlineTimer && !playBtns.length) return;
+
+    function pad(n) {
+      return String(n).padStart(2, "0");
+    }
+
+    function unlockButtons() {
+      if (box) box.hidden = true;
+      if (inlineTimer) inlineTimer.hidden = true;
+      if (downloadTitle) downloadTitle.textContent = "Available on Android";
+
+      playBtns.forEach(function (btn) {
+        var url = btn.getAttribute("data-play-href");
+        if (url) btn.setAttribute("href", url);
+        btn.setAttribute("target", "_blank");
+        btn.setAttribute("rel", "noopener noreferrer");
+        btn.setAttribute("aria-label", "Get Canto on Google Play");
+        btn.removeAttribute("aria-disabled");
+        btn.removeAttribute("tabindex");
+        btn.classList.remove("is-locked");
+        var kicker = btn.querySelector("[data-play-kicker]");
+        if (kicker) kicker.textContent = "Get it on";
+      });
+
+      playLinks.forEach(function (link) {
+        var url = link.getAttribute("data-play-href");
+        if (url) link.setAttribute("href", url);
+        link.setAttribute("target", "_blank");
+        link.setAttribute("rel", "noopener noreferrer");
+        link.removeAttribute("aria-disabled");
+        link.removeAttribute("tabindex");
+        link.classList.remove("is-locked-link");
+      });
+    }
+
+    // Prevent clicks while locked
+    playBtns.forEach(function (btn) {
+      btn.addEventListener("click", function (event) {
+        if (btn.classList.contains("is-locked")) {
+          event.preventDefault();
+        }
+      });
+    });
+
+    var timerId = null;
+
+    function tick() {
+      var diff = RELEASE_AT - Date.now();
+      if (diff <= 0) {
+        if (timerId) {
+          window.clearInterval(timerId);
+          timerId = null;
+        }
+        unlockButtons();
+        return;
+      }
+
+      var totalSeconds = Math.floor(diff / 1000);
+      var days = Math.floor(totalSeconds / 86400);
+      var hours = Math.floor((totalSeconds % 86400) / 3600);
+      var mins = Math.floor((totalSeconds % 3600) / 60);
+      var secs = totalSeconds % 60;
+
+      if (daysEl) daysEl.textContent = pad(days);
+      if (hoursEl) hoursEl.textContent = pad(hours);
+      if (minsEl) minsEl.textContent = pad(mins);
+      if (secsEl) secsEl.textContent = pad(secs);
+      if (inlineTimer) {
+        inlineTimer.textContent =
+          pad(days) + "d " + pad(hours) + "h " + pad(mins) + "m " + pad(secs) + "s";
+      }
+    }
+
+    tick();
+    if (RELEASE_AT - Date.now() > 0) {
+      timerId = window.setInterval(tick, 1000);
+    }
+  }
+
   function init() {
     initTopbarScroll();
+    initReleaseCountdown();
     initPhoneDemo();
   }
 
