@@ -1,0 +1,367 @@
+---
+layout: canto
+permalink: /canto/
+title: "Canto — Track movies, series, anime, and books"
+description: "Offline-first Android app for movies, series, anime, and books. Free, zero ads."
+---
+
+<div class="canto-shell">
+  <!-- Sticky Header matching prcsousa.github.io dimensions seamlessly -->
+  <header class="site-header" data-canto-topbar>
+    <div class="site-header-inner">
+      <div class="site-brand">
+        <a class="wordmark" href="{{ '/' | relative_url }}">prcsousa</a>
+        <span class="wordmark-crumb" aria-hidden="true">
+          <span class="wordmark-sep">/</span>
+          <span class="wordmark-sub">Canto</span>
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <main class="canto-main">
+    <!-- Hero Band -->
+    <section class="canto-hero" aria-label="Canto overview">
+      <div class="canto-container">
+        <div class="canto-hero-grid">
+          <!-- Left Editorial Column -->
+          <div class="canto-hero-copy">
+            <div class="canto-lockup">
+              <img src="{{ '/assets/canto/icon.png' | relative_url }}" alt="Canto app icon" class="canto-lockup-icon"
+                width="40" height="40">
+              <span class="canto-lockup-name">Canto</span>
+            </div>
+
+            <h1 class="canto-hero-title">Track movies, series, anime, and books.</h1>
+
+            <p class="canto-hero-desc">
+              One app instead of a separate tracker for each medium. Log episodes, pages, and ratings in two taps, with
+              offline storage, optional cloud sync, and social features.
+            </p>
+
+            <p class="canto-spec-line tabular">
+              <span>Free on Android</span>
+              <span class="canto-dot" aria-hidden="true">&middot;</span>
+              <span>Offline-first</span>
+              <span class="canto-dot" aria-hidden="true">&middot;</span>
+              <span>Zero ads</span>
+              <span class="canto-dot" aria-hidden="true">&middot;</span>
+              <span>Made in Portugal</span>
+            </p>
+
+            <div class="canto-cta-row">
+              <a href="https://play.google.com/store/apps/details?id=app.canto.mobile" class="play-btn" target="_blank"
+                rel="noopener noreferrer" aria-label="Get Canto on Google Play">
+                <svg class="play-btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M3.61 1.814L13.793 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .61-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.198l2.807 1.626a1 1 0 0 1 0 1.73l-2.808 1.626L15.206 12l2.493-2.491zM5.864 2.658L16.8 8.99l-2.302 2.302-8.634-8.634z" />
+                </svg>
+                <span class="play-btn-copy">
+                  <span class="play-btn-kicker">Get it on</span>
+                  <span class="play-btn-label">Google Play</span>
+                </span>
+              </a>
+
+              <a href="#features" class="canto-btn-secondary">
+                <span>Features</span>
+                <span aria-hidden="true">&darr;</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Interactive Phone Showcase -->
+          <div class="phone-stage">
+            <div class="phone-device" role="region" aria-label="Canto app preview">
+              <!-- OS Status Bar -->
+              <div class="phone-statusbar">
+                <span class="tabular">9:41</span>
+                <span class="phone-camera" aria-hidden="true"></span>
+                <div class="phone-status-icons" aria-hidden="true">
+                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+                    <path d="M2 12v1M5.5 9.5V13M9 7v6M12.5 4v9" />
+                  </svg>
+                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+                    <path d="M2.2 6.2a8.2 8.2 0 0 1 11.6 0M4.7 8.8a4.8 4.8 0 0 1 6.6 0" />
+                    <circle cx="8" cy="12" r="1" fill="currentColor" stroke="none" />
+                  </svg>
+                  <svg viewBox="0 0 20 14" fill="none" stroke="currentColor" stroke-width="1.3">
+                    <rect x="1.2" y="2.5" width="14.6" height="9" rx="2" />
+                    <rect x="3" y="4.3" width="10.2" height="5.4" rx="0.8" fill="currentColor" stroke="none" />
+                    <path d="M17.6 5.2v3.6" stroke-linecap="round" />
+                  </svg>
+                </div>
+              </div>
+
+              <!-- App Viewport -->
+              <div class="phone-viewport">
+                <!-- Screen 1: Your Canto -->
+                <div class="phone-screen" data-phone-screen="canto">
+                  <div class="app-header">
+                    <div class="app-header-left">
+                      <h2 class="app-screen-title">Your Canto</h2>
+                      <div class="realm-toggle" role="group" aria-label="Switch realm">
+                        <button type="button" class="realm-btn is-active" data-set-realm="watch"
+                          aria-pressed="true">Watch</button>
+                        <button type="button" class="realm-btn" data-set-realm="read" aria-pressed="false">Read</button>
+                      </div>
+                    </div>
+                    <div class="app-header-actions">
+                      <button type="button" class="app-text-action tabular" data-toggle-sort>A&ndash;Z</button>
+                    </div>
+                  </div>
+
+                  <div class="app-tabs" data-watch-filter-bar role="tablist" aria-label="Medium filter">
+                    <button type="button" class="app-tab-btn is-active" data-watch-filter="all" role="tab"
+                      aria-selected="true">All</button>
+                    <button type="button" class="app-tab-btn" data-watch-filter="anime" role="tab"
+                      aria-selected="false">Anime</button>
+                    <button type="button" class="app-tab-btn" data-watch-filter="series" role="tab"
+                      aria-selected="false">Series</button>
+                    <button type="button" class="app-tab-btn" data-watch-filter="movie" role="tab"
+                      aria-selected="false">Movies</button>
+                  </div>
+                  <div class="app-hairline" data-read-divider hidden></div>
+
+                  <div class="app-scroll">
+                    <div class="banner-list" data-canto-feed></div>
+                  </div>
+                </div>
+
+                <!-- Screen 2: Library & Diary -->
+                <div class="phone-screen" data-phone-screen="library" hidden>
+                  <div class="app-header">
+                    <div class="app-header-left">
+                      <h2 class="app-screen-title" data-library-heading>Library</h2>
+                      <div class="realm-toggle" role="group" aria-label="Switch realm">
+                        <button type="button" class="realm-btn is-active" data-set-realm="watch"
+                          aria-pressed="true">Watch</button>
+                        <button type="button" class="realm-btn" data-set-realm="read" aria-pressed="false">Read</button>
+                      </div>
+                    </div>
+                    <div class="app-header-actions">
+                      <button type="button" class="app-icon-btn" data-toggle-diary aria-label="Toggle Diary calendar"
+                        aria-pressed="false" title="Switch to Diary calendar">
+                        <span class="app-icon-slot" data-diary-toggle-icon></span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="app-tabs" data-library-tabs role="tablist" aria-label="Library sections"></div>
+                  <div class="app-hairline" data-diary-divider hidden></div>
+
+                  <div class="app-scroll" data-library-body></div>
+                </div>
+
+                <!-- Screen 3: Friends -->
+                <div class="phone-screen" data-phone-screen="friends" hidden>
+                  <div class="app-header">
+                    <div class="app-header-left">
+                      <h2 class="app-screen-title">Friends</h2>
+                    </div>
+                    <div class="app-header-actions">
+                      <span class="app-text-action" style="cursor: default; opacity: 0.8;">Together</span>
+                    </div>
+                  </div>
+
+                  <div class="app-tabs" role="tablist" aria-label="Friends sections">
+                    <button type="button" class="app-tab-btn is-active" data-friends-sub="friends" role="tab"
+                      aria-selected="true">Friends</button>
+                    <button type="button" class="app-tab-btn" data-friends-sub="logs" role="tab"
+                      aria-selected="false">Logs</button>
+                  </div>
+
+                  <div class="app-scroll" data-friends-body></div>
+                </div>
+
+                <!-- Screen 4: Profile -->
+                <div class="phone-screen" data-phone-screen="profile" hidden>
+                  <div class="app-header">
+                    <div class="app-header-left">
+                      <h2 class="app-screen-title">Profile</h2>
+                    </div>
+                    <div class="app-header-actions" aria-hidden="true">
+                      <span class="app-icon-btn" style="cursor: default;">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+                          stroke-linecap="round" stroke-linejoin="round">
+                          <circle cx="12" cy="12" r="3" />
+                          <path
+                            d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+                        </svg>
+                      </span>
+                    </div>
+                  </div>
+                  <div class="app-hairline"></div>
+                  <div class="app-scroll" data-profile-body></div>
+                </div>
+
+                <!-- Undo Toast -->
+                <div class="phone-toast" data-phone-toast role="status" aria-live="polite">
+                  <span class="tabular" data-toast-message></span>
+                  <button type="button" class="phone-toast-undo" data-toast-undo hidden>Undo</button>
+                </div>
+
+                <!-- 2-Tap MicroLogSheet & SpotlightDetailSheet -->
+                <div class="phone-sheet-backdrop" data-sheet-backdrop aria-hidden="true">
+                  <div class="phone-sheet" data-sheet-content role="dialog" aria-modal="true" aria-label="Quick log">
+                  </div>
+                </div>
+              </div>
+
+              <!-- Flat Archival Bottom Tab Bar (Single dynamic Watch/Read icon on Canto) -->
+              <nav class="phone-tabbar" aria-label="App preview tabs">
+                <button type="button" class="phone-nav-btn is-active" data-phone-tab="canto" aria-current="page">
+                  <span class="phone-nav-icon" data-canto-nav-icon></span>
+                  <span>Canto</span>
+                </button>
+                <button type="button" class="phone-nav-btn" data-phone-tab="library">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <polygon points="12 2 2 7 12 12 22 7 12 2" />
+                    <polyline points="2 17 12 22 22 17" />
+                    <polyline points="2 12 12 17 22 12" />
+                  </svg>
+                  <span>Library</span>
+                </button>
+                <button type="button" class="phone-nav-btn" data-phone-tab="friends">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                    <circle cx="9" cy="7" r="4" />
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                  </svg>
+                  <span>Friends</span>
+                </button>
+                <button type="button" class="phone-nav-btn" data-phone-tab="profile">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                    <circle cx="12" cy="7" r="4" />
+                  </svg>
+                  <span>Profile</span>
+                </button>
+              </nav>
+              <div class="phone-homebar" aria-hidden="true"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="canto-section" aria-label="Features">
+      <div class="canto-container">
+        <div class="canto-section-head">
+          <h2 class="canto-section-title">Features</h2>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-cell">
+            <span class="feature-index tabular">01</span>
+            <h3 class="feature-title">Quick logging</h3>
+            <p class="feature-desc">
+              Open straight to what you are watching or reading. Add an episode, update your page, or leave a rating in
+              a couple of taps.
+            </p>
+          </article>
+
+          <article class="feature-cell">
+            <span class="feature-index tabular">02</span>
+            <h3 class="feature-title">Movies, shows, anime, and books</h3>
+            <p class="feature-desc">
+              Keep everything you watch and read in one app, with anime kept separate from TV shows and books just a tap
+              away.
+            </p>
+          </article>
+
+          <article class="feature-cell">
+            <span class="feature-index tabular">03</span>
+            <h3 class="feature-title">Works offline</h3>
+            <p class="feature-desc">
+              Your library stays saved on your phone so you can browse and log without internet, with optional cloud
+              backup across devices.
+            </p>
+          </article>
+
+          <article class="feature-cell">
+            <span class="feature-index tabular">04</span>
+            <h3 class="feature-title">Library and diary</h3>
+            <p class="feature-desc">
+              Browse your collection in a poster grid with filters, or switch to the monthly calendar to look back at
+              what you watched and read.
+            </p>
+          </article>
+
+          <article class="feature-cell">
+            <span class="feature-index tabular">05</span>
+            <h3 class="feature-title">Friends and watch together</h3>
+            <p class="feature-desc">
+              Follow what friends are into, share recommendations, find titles you both plan to watch or read, and keep
+              notes hidden until you catch up.
+            </p>
+          </article>
+
+          <article class="feature-cell">
+            <span class="feature-index tabular">06</span>
+            <h3 class="feature-title">Import, export, and privacy</h3>
+            <p class="feature-desc">
+              Bring your lists over from Letterboxd, MyAnimeList, or AniList, and export your data anytime. Private by
+              default, usable without an account, and no ads.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Closing Download Band -->
+    <section class="canto-download-band" aria-label="Download Canto">
+      <div class="canto-container">
+        <div class="canto-download-inner">
+          <img src="{{ '/assets/canto/icon.png' | relative_url }}" alt="Canto mark" class="canto-download-mark"
+            width="52" height="52">
+          <h2 class="canto-download-title">Available on Android</h2>
+          <p class="canto-download-desc">
+            Start tracking locally in seconds, or sign in to back up and connect with friends.
+          </p>
+          <a href="https://play.google.com/store/apps/details?id=app.canto.mobile" class="play-btn" target="_blank"
+            rel="noopener noreferrer" aria-label="Download Canto on Google Play">
+            <svg class="play-btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path
+                d="M3.61 1.814L13.793 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .61-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.198l2.807 1.626a1 1 0 0 1 0 1.73l-2.808 1.626L15.206 12l2.493-2.491zM5.864 2.658L16.8 8.99l-2.302 2.302-8.634-8.634z" />
+            </svg>
+            <span class="play-btn-copy">
+              <span class="play-btn-kicker">Get it on</span>
+              <span class="play-btn-label">Google Play</span>
+            </span>
+          </a>
+          <p class="canto-download-note tabular">
+            app.canto.mobile <span class="canto-sep" aria-hidden="true">/</span> iOS planned later
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="canto-footer">
+    <div class="canto-container">
+      <div class="canto-footer-top">
+        <div class="canto-footer-brand">
+          <strong>Canto</strong>
+          <span class="canto-sep" aria-hidden="true">/</span>
+          <span>Made in Portugal by <a href="{{ '/' | relative_url }}"
+              style="color: var(--text-secondary); border-bottom: 1px solid var(--border-focus);">Pedro Sousa</a></span>
+        </div>
+
+        <nav class="canto-footer-links" aria-label="Site navigation">
+          <a href="{{ '/' | relative_url }}">Profile</a>
+          <a href="{{ '/projects.html' | relative_url }}">Projects</a>
+          <a href="{{ '/blog.html' | relative_url }}">Blog</a>
+          <a href="https://play.google.com/store/apps/details?id=app.canto.mobile" target="_blank"
+            rel="noopener noreferrer">Google Play</a>
+          <a href="mailto:pedrosousa084@hotmail.com">Contact</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+</div>

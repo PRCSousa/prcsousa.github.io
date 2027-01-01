@@ -9,6 +9,8 @@
           class="site-nav-link{% if page.url == '/projects.html' or page.collection == 'projects' %} is-active{% endif %}">Projects</a>
         <a href="{{ '/blog.html' | relative_url }}"
           class="site-nav-link{% if page.url == '/blog.html' or page.layout == 'post' %} is-active{% endif %}">Blog</a>
+        <a href="{{ '/canto/' | relative_url }}"
+          class="site-nav-link{% if page.url == '/canto/' or page.url == '/canto/index.html' %} is-active{% endif %}">Canto</a>
         <div class="nav-dropdown" data-nav-dropdown>
           <button type="button" class="site-nav-link nav-dropdown-trigger" data-nav-dropdown-trigger
             aria-expanded="false" aria-controls="nav-tools-menu">

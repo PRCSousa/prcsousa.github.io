@@ -441,12 +441,21 @@ body.ribbon--fallback::before {
   }
 }
 
-@media (max-width: 420px) {
-  .site-nav {
+@media (max-width: 440px) {
+  .site-header-inner {
     gap: 0.65rem;
   }
 
+  .site-header-right {
+    gap: 0.75rem;
+  }
+
+  .site-nav {
+    gap: 0.55rem;
+  }
+
   .site-nav-link {
-    font-size: 0.8rem;
+    font-size: 0.775rem;
+    white-space: nowrap;
   }
 }
